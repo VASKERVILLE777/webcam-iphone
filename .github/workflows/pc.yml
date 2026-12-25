@@ -1,0 +1,34 @@
+name: Programa de PC
+
+on:
+  push:
+    paths: ['pc/**', '.github/workflows/pc.yml']
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: pc
+        shell: bash
+    env:
+      # El .exe no necesita instalar Visual C++ Redistributable.
+      RUSTFLAGS: -C target-feature=+crt-static
+    steps:
+      - uses: actions/checkout@v7
+      # Acelera el decodificador de video (código en ensamblador).
+      - name: Instalar NASM
+        run: |
+          choco install nasm -y --no-progress
+          echo 'C:\Program Files\NASM' >> "$GITHUB_PATH"
+      - run: cargo test --release --locked
+      - run: cargo build --release --locked
+      - uses: actions/upload-artifact@v7
+        with:
+          name: webcam-iphone-windows
+          path: pc/target/release/webcam-iphone.exe
+          if-no-files-found: error
