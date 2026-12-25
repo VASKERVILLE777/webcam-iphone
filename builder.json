@@ -1,0 +1,11 @@
+{
+  "project": "WebcamIphone",
+  "platform": "ios",
+  "github": { "owner": "VASKERVILLE777", "repo": "webcam-iphone" },
+  "ios": {
+    "path": "ios",
+    "scheme": "WebcamIphone",
+    "bundleId": "com.vaskerville777.webcamiphone",
+    "configuration": "Release"
+  }
+}

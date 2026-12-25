@@ -1,0 +1,9 @@
+target/
+dist/
+DerivedData/
+*.xcodeproj
+*.p12
+*.key
+*.mobileprovision
+.DS_Store
+ios/Info.plist
