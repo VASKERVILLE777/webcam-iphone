@@ -1,0 +1,6 @@
+# El .exe de Windows compilado desde Linux lleva dentro todo lo que necesita.
+[target.x86_64-pc-windows-gnu]
+rustflags = ["-C", "link-arg=-static"]
+
+[env]
+CXXSTDLIB_STATIC_x86_64_pc_windows_gnu = "1"
